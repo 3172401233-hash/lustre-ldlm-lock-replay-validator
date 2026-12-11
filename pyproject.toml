@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lustre-ldlm-lock-replay-validator"
+version = "1.0.0"
+description = "Deterministic generation-fenced Lustre LDLM lock replay and dirty-page writeback validator"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Task" }]
+dependencies = []
+
+[project.scripts]
+lustre-ldlm-replay-validator = "lustre_ldlm_replay_validator.acceptance:main"
+
+[tool.setuptools.packages.find]
+include = ["lustre_ldlm_replay_validator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
